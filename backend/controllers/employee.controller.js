@@ -201,13 +201,9 @@ export const updateProfile = async (req, res, next) => {
     if (lastName) user.lastName = lastName;
 
     if (req.file) {
-      // Delete old local profile image if exists
-      if (user.profileImage && user.profileImage.startsWith('/uploads/')) {
-        const oldPath = path.join('.', user.profileImage);
-        if (fs.existsSync(oldPath)) {
-          fs.unlinkSync(oldPath);
-        }
-      }
+      console.log('UPLOAD FILE:', req.file);
+
+      // Save Cloudinary URL
       user.profileImage = req.file.path || req.file.secure_url || '';
     }
 
