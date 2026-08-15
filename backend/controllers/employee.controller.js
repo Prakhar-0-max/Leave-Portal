@@ -89,8 +89,8 @@ export const createEmployee = async (req, res, next) => {
     const userCount = await User.countDocuments();
     const employeeId = `EMP-${1000 + userCount + 1}`;
 
-    const profileImage = req.file 
-      ? (req.file.path ? req.file.path : `/uploads/${req.file.filename}`)
+    const profileImage = req.file
+      ? (req.file.path || req.file.secure_url || '')
       : '';
 
     const newEmployee = await User.create({
@@ -147,7 +147,7 @@ export const updateEmployee = async (req, res, next) => {
           fs.unlinkSync(oldPath);
         }
       }
-      employee.profileImage = req.file.path ? req.file.path : `/uploads/${req.file.filename}`;
+      employee.profileImage = req.file.path || req.file.secure_url || '';
     }
 
     await employee.save();
@@ -196,7 +196,7 @@ export const updateProfile = async (req, res, next) => {
 
   try {
     const user = await User.findById(req.user._id);
-    
+
     if (firstName) user.firstName = firstName;
     if (lastName) user.lastName = lastName;
 
@@ -208,11 +208,11 @@ export const updateProfile = async (req, res, next) => {
           fs.unlinkSync(oldPath);
         }
       }
-      user.profileImage = req.file.path ? req.file.path : `/uploads/${req.file.filename}`;
+      user.profileImage = req.file.path || req.file.secure_url || '';
     }
 
     await user.save();
-    
+
     const updated = await User.findById(user._id).populate('department').select('-password');
     res.status(200).json({
       success: true,
