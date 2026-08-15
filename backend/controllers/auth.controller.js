@@ -1,9 +1,7 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/user.model.js';
-import { generateOTP } from '../utils/otp.js';
-import sendEmail from '../utils/sendEmail.js';
 
-// @desc    User login & send OTP
+// @desc    User login & bypass OTP
 // @route   POST /api/auth/login
 // @access  Public
 export const login = async (req, res, next) => {
@@ -24,53 +22,29 @@ export const login = async (req, res, next) => {
       return res.status(401).json({ message: 'Invalid credentials' });
     }
 
-    // Bypass OTP if user is Admin
-    if (user.role === 'Admin') {
-      const token = jwt.sign(
-        { id: user._id, role: user.role },
-        process.env.JWT_SECRET,
-        { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
-      );
+    // Generate JWT Token for both Admin and Employee directly
+    const token = jwt.sign(
+      { id: user._id, role: user.role },
+      process.env.JWT_SECRET,
+      { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+    );
 
-      return res.status(200).json({
-        success: true,
-        token,
-        bypassOTP: true,
-        user: {
-          _id: user._id,
-          employeeId: user.employeeId,
-          firstName: user.firstName,
-          lastName: user.lastName,
-          email: user.email,
-          role: user.role,
-          department: user.department,
-          designation: user.designation,
-          profileImage: user.profileImage,
-          leaveBalances: user.leaveBalances,
-        },
-      });
-    }
-
-    // Generate 6-digit OTP for Employee
-    const otp = generateOTP();
-    const otpExpire = new Date(Date.now() + 5 * 60 * 1000); // 5 minutes validity
-
-    // Store in database
-    user.otp = otp;
-    user.otpExpire = otpExpire;
-    await user.save();
-
-    // Send email (falls back to console log if SMTP is not set up)
-    await sendEmail({
-      email: user.email,
-      subject: 'OTP Verification - Employee Leave Management System',
-      otp: otp,
-    });
-
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
-      bypassOTP: false,
-      message: 'OTP sent successfully to your registered email address.',
+      token,
+      bypassOTP: true,
+      user: {
+        _id: user._id,
+        employeeId: user.employeeId,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        email: user.email,
+        role: user.role,
+        department: user.department,
+        designation: user.designation,
+        profileImage: user.profileImage,
+        leaveBalances: user.leaveBalances,
+      },
     });
   } catch (error) {
     next(error);
