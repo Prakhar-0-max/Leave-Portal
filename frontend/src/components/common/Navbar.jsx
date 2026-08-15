@@ -3,10 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 import api from '../../services/api.js';
-import { Bell, Briefcase, Building, ChevronDown, User, CalendarDays } from 'lucide-react';
+import { Bell, Briefcase, Building, ChevronDown, User, CalendarDays, Menu } from 'lucide-react';
 import toast from 'react-hot-toast';
 
-const Navbar = () => {
+const Navbar = ({ onMenuClick }) => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [notifications, setNotifications] = useState([]);
@@ -96,6 +96,13 @@ const Navbar = () => {
     <header className="sticky top-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 h-16 flex items-center justify-between px-6 transition-colors duration-200 z-20">
       {/* Left: Company Logo / Breadcrumbs */}
       <div className="flex items-center space-x-3">
+        <button
+          onClick={onMenuClick}
+          className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-350 lg:hidden flex items-center justify-center transition"
+          aria-label="Open Sidebar"
+        >
+          <Menu className="h-5 w-5" />
+        </button>
         <div className="bg-primary-500 text-white p-1.5 rounded-lg flex items-center justify-center">
           <CalendarDays className="h-5 w-5" />
         </div>
@@ -103,16 +110,16 @@ const Navbar = () => {
       </div>
 
       {/* Center: Company Name & Logo (Centered) */}
-      <div className="absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center space-x-2.5">
+      <div className="absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center space-x-2">
         {settings?.companyLogo && (
           <img
             src={settings.companyLogo}
             alt="Logo"
-            className="h-8 w-auto object-contain max-w-[80px]"
+            className="h-7 w-auto object-contain max-w-[60px] hidden xs:block"
             onError={(e) => { e.target.style.display = 'none'; }}
           />
         )}
-        <h2 className="text-sm sm:text-base font-extrabold tracking-wide text-slate-800 dark:text-white bg-gradient-to-r from-primary-600 to-sky-500 bg-clip-text text-transparent dark:from-primary-400 dark:to-sky-350 whitespace-nowrap">
+        <h2 className="text-xs sm:text-base font-extrabold tracking-wide text-slate-800 dark:text-white bg-gradient-to-r from-primary-600 to-sky-500 bg-clip-text text-transparent dark:from-primary-400 dark:to-sky-350 whitespace-nowrap">
           {settings?.companyName || 'GOOGLE ENTERPRISE'}
         </h2>
       </div>

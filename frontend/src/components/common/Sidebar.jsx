@@ -13,7 +13,7 @@ import {
   Megaphone
 } from 'lucide-react';
 
-const Sidebar = () => {
+const Sidebar = ({ isOpen, onClose }) => {
   const { user, logout } = useAuth();
   const isAdmin = user?.role === 'Admin';
 
@@ -33,7 +33,7 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside className="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col h-screen sticky top-0 transition-colors duration-200 z-10">
+    <aside className={`fixed inset-y-0 left-0 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col h-screen transition-transform duration-300 ease-in-out z-50 lg:sticky lg:top-0 lg:translate-x-0 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
       {/* Sidebar Header */}
       <div className="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center space-x-3">
         <div className="bg-primary-500 text-white p-2 rounded-lg">
@@ -53,6 +53,7 @@ const Sidebar = () => {
             <NavLink
               key={item.name}
               to={item.path}
+              onClick={onClose}
               className={({ isActive }) =>
                 `flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm transition-all duration-200 ${isActive
                   ? 'bg-primary-550 text-white shadow-lg shadow-primary-500/20 dark:shadow-primary-500/10'
@@ -87,7 +88,10 @@ const Sidebar = () => {
         </div>
 
         <button
-          onClick={logout}
+          onClick={() => {
+            onClose();
+            logout();
+          }}
           className="flex items-center space-x-3 w-full px-4 py-2.5 rounded-xl font-medium text-sm text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/20 transition-all duration-200"
         >
           <LogOut className="h-5 w-5" />

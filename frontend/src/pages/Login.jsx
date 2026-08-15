@@ -68,12 +68,12 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 px-4">
-      <div className="absolute top-10 flex items-center space-x-3 text-white">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 px-4 py-12">
+      <div className="flex items-center space-x-3 text-white mb-8 text-center">
         <div className="bg-primary-500 p-2.5 rounded-2xl shadow-lg">
           <CalendarDays className="h-6 w-6" />
         </div>
-        <span className="font-extrabold text-lg tracking-wider">LEAVE MANAGEMENT SYSTEM</span>
+        <span className="font-extrabold text-sm xs:text-base sm:text-lg tracking-wider">LEAVE MANAGEMENT SYSTEM</span>
       </div>
 
       <div className="w-full max-w-md bg-white/10 dark:bg-slate-900/40 backdrop-blur-xl border border-white/10 p-8 rounded-3xl shadow-2xl relative">
